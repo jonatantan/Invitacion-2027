@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171512">
+<title>Una pregunta especial para Ara</title>
+<style>
+:root{--ink:#171512;--cream:#f7f1e6;--paper:#fffdf8;--gold:#c5a15a;--gold2:#ead7a6;--muted:#756d60}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--cream);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+#intro{min-height:100svh;display:grid;place-items:center;padding:28px 18px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#3a3020 0,#201d17 45%,#12110f 100%)}
+.glow{position:absolute;width:360px;height:360px;border-radius:50%;background:#c5a15a12;filter:blur(25px);top:15%;left:50%;transform:translateX(-50%)}
+.intro-inner{position:relative;text-align:center;width:min(100%,520px);z-index:1}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;color:var(--gold2);font:11px Arial,sans-serif}
+.intro-inner h1{font-weight:400;font-size:clamp(32px,8vw,54px);line-height:1.1;margin:22px 0 12px}
+.intro-inner p{color:#d4c9b4;font-size:15px;line-height:1.7}
+.envelope-wrap{height:210px;display:grid;place-items:center;margin:26px auto 18px;perspective:900px}
+.envelope{position:relative;width:min(280px,78vw);height:165px;background:#e9dfcc;border-radius:5px;box-shadow:0 20px 50px #0008;cursor:pointer;transition:transform .5s}
+.envelope:before,.envelope:after{content:"";position:absolute;inset:0}
+.envelope:before{background:linear-gradient(145deg,transparent 49.5%,#d4c6ad 50%) left/50% 100% no-repeat,linear-gradient(215deg,transparent 49.5%,#cdbda2 50%) right/50% 100% no-repeat;z-index:2}
+.flap{position:absolute;inset:0 0 auto;height:60%;background:#f4ead8;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s;z-index:4;filter:drop-shadow(0 2px 2px #8a7652)}
+.seal{position:absolute;z-index:5;left:50%;top:55%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:var(--gold);color:#fff8e8;display:grid;place-items:center;font-size:22px;box-shadow:0 3px 10px #0003}
+.letter{position:absolute;z-index:1;left:8%;right:8%;bottom:8px;height:125px;background:#fffdf8;color:#403727;padding:18px 8px;text-align:center;transition:transform .9s;box-shadow:0 0 8px #0002}
+.letter small{font:10px Arial,sans-serif;letter-spacing:.18em;color:#9b7c43}
+.envelope.open .flap{transform:rotateX(180deg);z-index:0}
+.envelope.open .letter{transform:translateY(-95px);z-index:3}
+.envelope.open{transform:translateY(10px)}
+.primary{border:1px solid var(--gold);background:linear-gradient(135deg,#d8bd7d,#ad8847);color:#211b10;padding:14px 25px;border-radius:999px;font:12px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 8px 24px #0004;transition:transform .2s,filter .2s}
+.primary:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.hint{font:11px Arial,sans-serif;color:#b8aa90;letter-spacing:.08em;margin-top:13px}
+#story{display:none;background:var(--cream);color:var(--ink)}
+#story.visible{display:block;animation:fadeIn 1s ease}
+section{padding:76px 22px;text-align:center}
+.section-inner{width:min(100%,760px);margin:auto}
+.kicker{font:10px Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:#9c7b3f}
+h2{font-size:clamp(31px,7vw,52px);font-weight:400;line-height:1.12;margin:18px 0}
+.lead{font-size:17px;line-height:1.9;color:#51483c;max-width:620px;margin:0 auto}
+.gold-line{width:65px;height:1px;background:var(--gold);margin:28px auto}
+.question{background:#201d17;color:var(--cream);position:relative;overflow:hidden}
+.question .lead{color:#e0d6c3}
+.question h2{color:#f6eddd}
+.year{font-size:clamp(44px,12vw,86px);letter-spacing:.08em;color:var(--gold2);margin:12px 0}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:32px auto 0;max-width:650px}
+.photo{aspect-ratio:4/5;border:1px dashed #b49b6b;background:linear-gradient(145deg,#eee4d2,#e2d5bf);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#7d6a4d;padding:12px;overflow:hidden;position:relative}
+.photo:nth-child(2){margin-top:28px}
+.photo input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.photo .symbol{font-size:28px;margin-bottom:10px}
+.photo span{font:11px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.final{background:#171512;color:var(--cream);padding-bottom:95px}
+.final .lead{color:#d9cfbd}
+.signature{font-style:italic;color:var(--gold2);font-size:22px;margin-top:35px}
+footer{padding:18px;text-align:center;background:#100f0d;color:#8f846f;font:10px Arial,sans-serif;letter-spacing:.12em}
+.spark{position:fixed;z-index:10;pointer-events:none;width:4px;height:4px;background:#e9ce8c;border-radius:50%;box-shadow:0 0 12px 3px #e9ce8c88;animation:twinkle 2.8s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.5)}50%{opacity:1;transform:scale(1.5)}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.confetti{position:fixed;top:-12px;width:7px;height:12px;z-index:20;pointer-events:none;animation:fall 3.5s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.1}}
+@media(min-width:650px){section{padding:100px 30px}.gallery{gap:20px}.photo{aspect-ratio:5/4}.photo:nth-child(2){margin-top:36px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  .photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: inherit;
+  }
+  .music-button {
+  position: fixed;
+  bottom: 22px;
+  right: 18px;
+  z-index: 9999;
+  background: linear-gradient(135deg, #d9bd7b, #a17e43);
+  color: #fffaf0;
+  border: 1px solid rgba(255,255,255,.75);
+  border-radius: 30px;
+  padding: 13px 20px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .5px;
+  box-shadow: 0 5px 18px rgba(70,48,15,.28);
+  cursor: pointer;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.music-button:active {
+  transform: scale(.94);
+}
+
+.music-button:hover {
+  box-shadow: 0 7px 22px rgba(70,48,15,.4);
+}
+</style>
+</head>
+<body>
+  <audio id="bgMusic" src="musica.mp3" loop preload="auto"></audio>
+  <button id="musicToggle" class="music-button" type="button">♫ Música</button>
+<div id="intro">
+  <div class="glow"></div>
+  <div class="intro-inner">
+    <div class="eyebrow">Tengo algo especial que preguntarte</div>
+    <h1>Para alguien<br>muy especial</h1>
+    <p>Hay momentos que se vuelven aún más bonitos cuando los compartimos con las personas que queremos.</p>
+    <div class="envelope-wrap">
+      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Abrir sobre">
+        <div class="flap"></div><div class="letter"><small>UNA INVITACIÓN ESPECIAL</small><div style="font-size:25px;margin-top:10px;color:#a17e43">Para Ara</div></div><div class="seal">✦</div>
+      </div>
+    </div>
+    <button class="primary" id="openBtn">Abrir mi invitación</button>
+    <div class="hint">Toca el sobre para descubrirlo ✦</div>
+  </div>
+</div>
+
+<main id="story">
+  <section>
+    <div class="section-inner">
+      <div class="kicker">Un momento que quiero compartir contigo</div>
+      <h2>Querida Ara…</h2>
+      <div class="gold-line"></div>
+      <p class="lead">Al ser una persona muy especial para mí, quiero que estés en ese momento tan importante de mi vida. Gracias por cuidarme cuando era bebé; te lo agradezco muchísimo.</p>
+    </div>
+  </section>
+  <section class="question">
+    <div class="section-inner">
+      <div class="kicker">Y ahora sí, llegó la pregunta</div>
+      <h2>Ara, ¿quieres ser mi madrina de graduación?</h2>
+      <div class="gold-line"></div>
+      <div class="year">2027</div>
+      <p class="lead">Me haría muchísima ilusión tenerte a mi lado en este día tan especial.</p>
+      <button class="primary" id="yesBtn" style="margin-top:30px">¡Claro que sí! ✨</button>
+      <p id="response" style="display:none;color:#ead7a6;font-size:18px;margin-top:24px;line-height:1.7">¡Entonces tenemos una celebración que preparar!<br>Gracias por formar parte de este momento. ♡</p>
+    </div>
+  </section>
+  <section>
+    <div class="section-inner">
+      <div class="kicker">Nuestros recuerdos</div>
+      <h2>Un espacio para nosotros</h2>
+      <p class="lead">Aquí podremos poner algunas de nuestras fotos favoritas.</p>
+      <div class="gallery">
+        <div class="photo">
+    <img src="foto1.jpg" alt="Nuestro recuerdo 1">
+</div>
+
+<div class="photo">
+    <img src="foto2.jpg" alt="Nuestro recuerdo 2">
+</div>
+
+<div class="photo">
+    <img src="foto3.jpg" alt="Nuestro recuerdo 3">
+</div>
+
+<div class="photo">
+    <img src="foto4.jpg" alt="Nuestro recuerdo 4">
+</div>
+      </div>
+    </div>
+  </section>
+  <section class="final">
+    <div class="section-inner">
+      <div class="kicker">Con todo mi cariño</div>
+      <h2>Graduación 2027</h2>
+      <div class="gold-line"></div>
+      <p class="lead">Gracias por ser parte de mi historia y por acompañarme en un capítulo que nunca voy a olvidar.</p>
+      <div class="signature">Con mucho cariño,<br>Jaz</div>
+      <div style="font-size:24px;color:#c5a15a;margin-top:28px">✦ ✧ ✦</div>
+    </div>
+  </section>
+  <footer>HECHO CON CARIÑO · GRADUACIÓN 2027</footer>
+</main>
+<script>
+const envelope=document.getElementById('envelope');
+const openBtn=document.getElementById('openBtn');
+const story=document.getElementById('story');
+function openInvitation(){
+  envelope.classList.add('open');
+  openBtn.textContent='Descubrir la invitación';
+
+  const music = document.getElementById('bgMusic');
+  music.volume = 0.35;
+  music.play().catch(()=>{});
+
+  setTimeout(()=>{
+    story.classList.add('visible');
+    story.scrollIntoView({behavior:'smooth'});
+  },650);
+}
+openBtn.addEventListener('click',openInvitation);
+envelope.addEventListener('click',openInvitation);
+envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openInvitation();}});
+document.getElementById('yesBtn').addEventListener('click',()=>{
+  document.getElementById('response').style.display='block';
+  document.getElementById('yesBtn').textContent='¡Qué emoción! ♡';
+  for(let i=0;i<65;i++){
+    const c=document.createElement('i');c.className='confetti';
+    c.style.left=Math.random()*100+'vw';
+    c.style.background=['#d7bd7c','#f3e6c9','#fffaf0','#9c7b3f'][i%4];
+    c.style.animationDelay=Math.random()*.8+'s';
+    document.body.appendChild(c);setTimeout(()=>c.remove(),4500);
+  }
+});
+function loadPhoto(input){
+  const file=input.files&&input.files[0];if(!file)return;
+  const img=input.parentElement.querySelector('img');
+  img.src=URL.createObjectURL(file);img.style.display='block';
+  input.parentElement.querySelector('.symbol').style.display='none';
+  input.parentElement.querySelector('span:last-of-type').style.display='none';
+}
+for(let i=0;i<24;i++){
+  const s=document.createElement('i');s.className='spark';
+  s.style.left=(Math.random()*100)+'vw';s.style.top=(Math.random()*100)+'vh';
+  s.style.animationDelay=(Math.random()*3)+'s';s.style.opacity=.3;
+  document.body.appendChild(s);
+}
+
+  const music = document.getElementById('bgMusic');
+const musicToggle = document.getElementById('musicToggle');
+
+musicToggle.addEventListener('click',()=>{
+  if(music.paused){
+    music.play().catch(()=>{});
+    musicToggle.textContent='♫ Música';
+  }else{
+    music.pause();
+    musicToggle.textContent='♪ Música';
+  }
+});
+</script>
+</body>
+</html>
